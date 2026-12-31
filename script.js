@@ -60,8 +60,10 @@ function setItems(key, item) {
     localStorage.setItem(key, JSON.stringify(item));
 }
 function getRandomBadgeColor() {
-    let randomIndex = Math.floor(Math.random() * BADGE_COLORS.length);
-    return BADGE_COLORS[randomIndex];
+    const lastColor = allMembers.at(-1)?.badgeColor;
+    const availableColors = BADGE_COLORS.filter((color) => color !== lastColor);
+    const randomIndex = Math.floor(Math.random() * availableColors.length);
+    return availableColors[randomIndex];
 }
 let membersNeedSaving = false;
 allMembers = allMembers.map((mem) => {
